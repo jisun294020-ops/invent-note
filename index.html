@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>3시간 발명 노트 · 베이커리카페</title>
+<meta name="description" content="불편함 찾기부터 아이디어 제안서와 스케치 제출까지, 3시간 안에 팀별로 완성하는 발명 활동지">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{--bg:#f3f6fb;--paper:#fff;--ink:#14213d;--mut:#5a6780;--line:#d5deec;--blue:#1d4ed8;--soft:#e6edfd;--hi:#ffe45c;--ok:#0b7a4b;--oks:#e2f5ea;--bad:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+header{position:sticky;top:0;z-index:9;background:var(--ink);color:#fff}
+.bar{max-width:1120px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 16px}
+.bar b{font-size:17px;white-space:nowrap}
+#now{flex:1;min-width:0;font-size:14px;color:#dbe5ff}
+#now strong{color:var(--hi)}
+#saved{font-size:13px;color:#b9c7e6;white-space:nowrap}
+.wrap{max-width:1120px;margin:auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;padding:20px 16px 90px}
+nav{position:sticky;top:64px;align-self:start}
+nav p{margin:14px 0 4px;font-size:13px;font-weight:700;color:var(--mut)}
+nav p:first-child{margin-top:0}
+nav button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:8px}
+nav button i{flex:0 0 22px;height:22px;border:2px solid #a9b7cf;border-radius:50%;font:700 12px/18px sans-serif;text-align:center}
+nav button.done i{background:var(--ok);border-color:var(--ok);color:#fff}
+nav button.on{background:var(--blue);color:#fff;font-weight:700}
+nav button.live{box-shadow:inset 0 0 0 2px var(--hi)}
+h1{font-size:28px;line-height:1.3;margin:0 0 4px}
+h2{font-size:19px;margin:0 0 6px}
+.lead{margin:0 0 18px;color:var(--mut)}
+.time{display:inline-block;background:var(--hi);font-weight:700;font-size:14px;padding:1px 8px;margin-bottom:8px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 16px}
+.card p{margin:4px 0 10px}
+.note{background:var(--soft);border-color:#c3d3f8}
+label{display:block;font-weight:700;margin:12px 0 4px}
+label small,.hint{font-weight:400;color:var(--mut);font-size:14px}
+input[type=text],input[type=url],textarea,select{width:100%;padding:10px 12px;border:1.5px solid #b7c4da;border-radius:8px;background:#fff}
+textarea{min-height:84px;resize:vertical}
+.g2,.g3{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.btn{border:1.5px solid var(--blue);background:#fff;color:var(--blue);font-weight:700;border-radius:8px;padding:10px 16px;text-decoration:none;display:inline-block}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.bad{border-color:var(--bad);color:var(--bad)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pick{border:1.5px solid #b7c4da;background:#fff;border-radius:10px;padding:12px;text-align:left}
+.pick b{display:block}.pick span{font-size:14px;color:var(--mut)}
+.pick.on{border-color:var(--blue);background:var(--soft);box-shadow:inset 0 0 0 1px var(--blue)}
+.ai{border-left:0;background:#fffbe0;border-color:#ecd96a}
+.ai pre{white-space:pre-wrap;font:15px/1.6 Pretendard,"Malgun Gothic",sans-serif;background:#fff;border:1px solid #ecd96a;border-radius:8px;padding:12px;margin:8px 0 0}
+.foot{display:flex;justify-content:space-between;gap:10px}
+canvas#cv{width:100%;aspect-ratio:3/2;border:1.5px solid #b7c4da;border-radius:8px;background:#fff;touch-action:none;display:block;cursor:crosshair}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;align-items:center}
+.tools button{border:1.5px solid #b7c4da;background:#fff;border-radius:8px;min-width:42px;height:42px;padding:0 12px;font-weight:700}
+.tools button.on{border-color:var(--blue);background:var(--soft)}
+.dot{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:middle}
+.shot{display:block;max-width:100%;max-height:300px;border:1px solid var(--line);border-radius:8px;margin-top:8px}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.chk li:last-child{border:0}
+.chk .s{flex:0 0 62px;font-size:13px;font-weight:700;text-align:center;border-radius:6px;padding:2px 0;background:#fde8e6;color:var(--bad)}
+.chk .ok .s{background:var(--oks);color:var(--ok)}
+.chk button{margin-left:auto;border:0;background:none;color:var(--blue);font-weight:700;text-decoration:underline;white-space:nowrap}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;max-width:90vw;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+#print{display:none}
+.big{font-size:64px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
+tr.cur td{background:#fff8c9}
+@media(max-width:820px){
+ .wrap{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:12px}
+ nav{position:static;display:flex;overflow-x:auto;gap:6px;padding:2px 2px 6px}
+ nav p{display:none}
+ nav button{flex:0 0 auto;width:auto;background:#fff;border:1px solid var(--line)}
+ .g2,.g3{grid-template-columns:minmax(0,1fr)}
+ h1{font-size:24px}#saved{display:none}.bar{padding:9px 14px}
+}
+@media print{
+ body{background:#fff}header,.wrap,#toast{display:none!important}
+ #print{display:block;font-size:11pt;color:#000}
+ #print h1{font-size:18pt;text-align:center;margin-bottom:10pt}
+ #print th{width:26%;background:#eef2f8}#print th,#print td{border:1px solid #333}
+ #print h2{font-size:12pt;margin:12pt 0 4pt}
+ #print .box{border:1px solid #333;padding:8pt;white-space:pre-wrap;min-height:50pt}
+ #print img{max-width:100%;max-height:85mm;display:block;margin:4pt auto}
+ @page{size:A4;margin:16mm}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar"><b>3시간 발명 노트</b><div id="now"></div><div id="saved"></div></div></header>
+<div class="wrap"><nav id="nav" aria-label="활동 단계"></nav><main id="main"></main></div>
+<div id="toast" role="status"></div>
+<div id="print"></div>
+<script>
+'use strict';
+const KEY='invent-note-v1',$=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const v=k=>String(S[k]??'').trim();
+
+/* 제출 주소는 수업 링크(#b=패들렛&d=드라이브폴더)로만 받는다. 공개 코드에는 넣지 않는다. */
+const teacher=/(^#|&)teacher/.test(location.hash);
+{const h=new URLSearchParams(location.hash.slice(1)),b=h.get('b'),d=h.get('d');
+ if(b&&/^[\w-]+\/[\w-]+$/.test(b))S.board=b; if(d&&/^[\w-]+$/.test(d))S.drive=d;}
+const padletUrl=()=>S.board?'https://padlet.com/'+S.board:'',driveUrl=()=>S.drive?'https://drive.google.com/drive/folders/'+S.drive:'';
+
+let warned=false;
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S));$('#saved').textContent='저장됨 '+new Date().toTimeString().slice(0,5);warned=false}
+  catch(e){$('#saved').textContent='저장 안 됨';if(!warned){warned=true;toast('이 기기에 더 저장할 수 없어요. 제출 단계에서 파일을 바로 내려받으세요.')}}
+}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
+async function copy(t){
+  try{await navigator.clipboard.writeText(t)}
+  catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok){toast('복사가 안 됐어요. 글을 길게 눌러 직접 복사해 주세요.');return}}
+  toast('복사했어요. 붙여 넣으면 됩니다.');
+}
+
+/* ---------- 단계 ---------- */
+const STEPS=[
+ {id:'start',p:1,t:'팀 만들기',a:'12:50',z:'13:00'},
+ {id:'learn',p:1,t:'발명 방법과 분야',a:'13:00',z:'13:10'},
+ {id:'find',p:1,t:'불편함 찾기',a:'13:10',z:'13:30'},
+ {id:'idea',p:1,t:'아이디어 정하기',a:'13:30',z:'13:40'},
+ {id:'research',p:2,t:'이미 있는지 조사',a:'13:50',z:'14:15'},
+ {id:'diff',p:2,t:'차별점 정리',a:'14:15',z:'14:25'},
+ {id:'sketch',p:2,t:'작동 원리와 스케치',a:'14:25',z:'14:40'},
+ {id:'write',p:3,t:'제안서 완성',a:'14:50',z:'15:20'},
+ {id:'submit',p:3,t:'저장하고 제출',a:'15:20',z:'15:40'}];
+const FIELDS=[['자유과제','이미 있는 제품이나 기술을 더 좋게 고치는 아이디어'],['전문교과과제','우리 전공과 관련된 아이디어'],['협력기업과제','학교와 협력하는 기업의 문제를 푸는 아이디어'],['테마과제','참여 기업이 공고문에 낸 문제를 푸는 아이디어']];
+const DEPT='베이커리카페과';
+const TECH=[['더하기','두 가지를 합친다. 저울이 달린 계량스푼'],['빼기','없어도 되는 것을 뺀다. 빨대 없이 마시는 컵 뚜껑'],['모양·크기 바꾸기','접거나 줄이거나 구부린다. 접히는 실리콘 계량컵'],['재료 바꾸기','다른 재료로 만든다. 쌀로 만든 빨대'],['반대로 하기','순서나 방향을 뒤집는다. 케이크를 꺼내지 않고 바닥을 빼는 틀'],['쓰임새 바꾸기','다른 곳에 쓴다. 커피 찌꺼기로 만든 화분']];
+const PLACES=[['p1','제과제빵 실습','계량, 반죽, 모양 만들기, 오븐, 설거지',['짤주머니에 크림이 많이 남아서 버린다','밀가루를 체 칠 때 가루가 날린다','뜨거운 팬을 꺼낼 때 장갑이 두꺼워 잘 안 잡힌다']],['p2','카페·음료 실습','원두, 우유 스팀, 얼음, 여러 잔 나르기',['스팀 피처 온도를 손으로 짐작해야 한다','커피 찌꺼기가 바닥에 자꾸 떨어진다','음료 여러 잔을 들면 쏟을 것 같다']],['p3','매장과 아르바이트','주문, 포장, 진열, 마감 청소',['케이크를 들고 가다 상자 안에서 쓰러진다','빵 집게를 둘 곳이 마땅치 않다','포장할 때 스티커와 끈을 찾느라 줄이 길어진다']],['p4','학교와 일상','교실, 급식실, 등하굣길, 집',['비 오는 날 빵 봉투가 젖는다','실습복과 도구를 한 번에 들고 다니기 힘들다']]];
+const problem=()=>v(v('pick'))||PLACES.map(p=>v(p[0])).find(Boolean)||'';
+const idea=()=>v(v('ipick'))||v('i1')||v('i2')||v('i3');
+const members=()=>[1,2,3].filter(n=>v('m'+n)).map(n=>({n:v('m'+n),r:v('m'+n+'r')}));
+const works=()=>[1,2,3,4].map(n=>v('w'+n)).filter(Boolean),feats=()=>[1,2,3].map(n=>v('f'+n)).filter(Boolean);
+const found=()=>[1,2,3].filter(n=>v('r'+n)).map(n=>({n:v('r'+n),u:v('r'+n+'u'),d:v('r'+n+'d')}));
+const DONE={start:()=>v('cls')&&v('team')&&members().length>1,learn:()=>v('field'),find:()=>v('pick')&&v(v('pick')),idea:()=>v('title')&&idea(),
+ research:()=>found().length>0,diff:()=>v('d2')&&v('d3'),sketch:()=>works().length>1&&(S.draw||S.photo||S.ai),
+ write:()=>v('x1')&&v('x2')&&v('x3')&&v('x4'),submit:()=>S.sent};
+
+const inp=(k,l,h='',ph='')=>`<label for="${k}">${l} ${h?`<small>${h}</small>`:''}</label><input type="text" id="${k}" data-k="${k}" value="${esc(S[k])}" placeholder="${esc(ph)}">`;
+const area=(k,l,h='',ph='')=>`<label for="${k}">${l} ${h?`<small>${h}</small>`:''}</label><textarea id="${k}" data-k="${k}" placeholder="${esc(ph)}">${esc(S[k])}</textarea>`;
+const picks=(k,list,cls='g2')=>`<div class="${cls}">${list.map(([val,t,d])=>`<button type="button" class="pick ${S[k]===val?'on':''}" aria-pressed="${S[k]===val}" data-pick="${k}" data-val="${esc(val)}"><b>${esc(t)}</b><span>${esc(d||'')}</span></button>`).join('')}</div>`;
+const PROMPT={
+ idea:()=>`나는 ${DEPT} 고등학생이고 발명 아이디어를 찾고 있어.\n불편한 상황: ${problem()||'(앞 단계에서 고른 불편함)'}\n이 불편을 줄이는 물건이나 방법을 5개 알려줘. 고등학생이 간단한 재료로 시험해 볼 수 있는 것으로, 한 개에 두 문장씩 써줘.`,
+ research:()=>`내 발명 아이디어: ${v('title')||idea()||'(아이디어)'}\n설명: ${idea()||'(설명)'}\n특허와 쇼핑몰에서 비슷한 것을 찾을 검색어를 10개 만들어줘. 쉬운 말과 기술 용어를 섞어줘. 특허번호는 지어내지 마.`,
+ diff:()=>`내 아이디어: ${idea()||'(아이디어)'}\n조사한 기존 제품: ${found().map(r=>r.n).join(', ')||'(조사한 제품)'}\n기존 제품과 다른 점을 세 가지로 정리하고, 내 아이디어의 약점도 한 가지 알려줘. 없는 사실은 만들지 마.`,
+ image:()=>`발명품 설명 그림을 그려줘.\n이름: ${v('title')||'(발명 이름)'}\n설명: ${idea()||'(설명)'}\n핵심 기능: ${feats().join(', ')||'(기능)'}\n흰 배경에 제품 하나를 크게, 깔끔한 제품 스케치 느낌으로. 글자와 상표는 넣지 마.`,
+ write:()=>`아래 글을 발명 제안서에 맞게 자연스럽게 다듬어줘. 내가 쓰지 않은 내용이나 숫자는 추가하지 마.\n\n[아이디어 요약]\n${v('x1')}\n\n[제안 동기]\n${v('x2')}\n\n[독창성]\n${v('x3')}`};
+const ai=(k,t,n)=>`<div class="card ai"><h2>AI에게 물어보기: ${t}</h2><p class="hint">${n}</p><pre data-prompt="${k}">${esc(PROMPT[k]())}</pre><div class="btns"><button type="button" class="btn" data-copy="${k}">질문 복사</button></div></div>`;
+
+const VIEW={
+start:()=>`<div class="card"><h2>우리 팀</h2><div class="g2"><div><label for="cls">반</label><select id="cls" data-k="cls"><option value="">반 고르기</option>${['3반','4반'].map(n=>`<option ${S.cls===n?'selected':''}>${n}</option>`).join('')}</select></div><div>${inp('team','팀 이름')}</div></div>${inp('school','학교 이름','제안서에 들어가요')}</div>
+<div class="card"><h2>팀원과 역할</h2><p class="hint">2~3명이 한 팀이에요. 전화번호는 쓰지 않아요.</p>${[1,2,3].map(n=>`<div class="g2"><div>${inp('m'+n,'팀원 '+n+(n===3?' (있으면)':''),'번호와 이름','예: 12 홍길동')}</div><div><label for="m${n}r">역할</label><select id="m${n}r" data-k="m${n}r"><option value="">역할 고르기</option>${['특허 조사','제품 조사','제안서 작성','스케치','조사 전체','제안서와 스케치'].map(r=>`<option ${S['m'+n+'r']===r?'selected':''}>${r}</option>`).join('')}</select></div></div>`).join('')}</div>
+<div class="card note"><h2>사전과제를 해 왔나요?</h2><p>해 왔다면 불편함과 아이디어를 빠르게 옮겨 적고 바로 조사로 넘어가세요.</p><div class="btns"><button type="button" class="btn" data-go="find">옮겨 적기</button><label class="btn" style="margin:0">저장한 파일 이어서 쓰기<input type="file" accept=".json" data-load hidden></label></div></div>`,
+learn:()=>(S.fmajor??=DEPT,`<div class="card"><h2>발명은 불편함을 고치는 일이에요</h2><p>처음 보는 물건이 아니어도 돼요. 있는 물건을 아래 방법으로 바꿔도 발명입니다.</p><div class="g3">${TECH.map(([a,b])=>`<div class="pick" style="cursor:default"><b>${a}</b><span>${b}</span></div>`).join('')}</div></div>
+<div class="card note"><h2>이렇게 이어져요</h2><table style="background:#fff"><tr><th style="width:110px">불편함</th><td>짤주머니를 손으로 밀면 크림이 남고 손이 아프다</td></tr><tr><th>방법</th><td>더하기: 짤주머니 + 치약 짜개</td></tr><tr><th>발명</th><td>크림을 끝까지 밀어 주는 짤주머니 집게</td></tr><tr><th>확인</th><td>비슷한 제품이 있는지 찾고, 없는 기능을 하나 더한다</td></tr></table><p class="hint" style="margin-bottom:0">설명용 예시예요. 우리 팀은 직접 겪은 불편함으로 시작하세요.</p></div>
+<div class="card"><h2>우리 팀 과제 분야 고르기</h2><p class="hint">잘 모르겠으면 자유과제를 고르세요. 나중에 바꿔도 돼요.</p>${picks('field',FIELDS.map(f=>[f[0],...f]))}
+${S.field==='테마과제'?`<div class="g2"><div>${inp('fnum','과제 번호','공고문에서 확인')}</div><div>${inp('fco','기업 이름')}</div></div>${area('fnote','아이디어 제안 시 유의사항','공고문에 적힌 조건을 옮겨 적어요')}`:''}${S.field==='협력기업과제'?inp('fco','협력 기업 이름'):''}${S.field==='전문교과과제'?inp('fmajor','전공'):''}</div>`),
+find:()=>`<div class="card"><h2>최근에 “아, 불편해” 했던 순간</h2><p class="hint">네 곳 중 두 곳 이상 써 보세요. 누가, 언제, 무엇이 불편했는지 쓰면 좋아요.</p>${PLACES.map(p=>area(p[0],p[1],p[2],'')+`<details><summary class="hint" style="cursor:pointer">막히면 예시 보기</summary><ul class="hint" style="margin:4px 0">${p[3].map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('')}</div>
+<div class="card"><h2>가장 풀고 싶은 불편함 하나 고르기</h2><p class="hint">자주 생기고, 우리가 직접 겪어 본 것이 좋아요.</p>${picks('pick',PLACES.map(p=>[p[0],p[1],v(p[0])||'아직 안 썼어요']))}${area('who','누가 얼마나 자주 겪나요?','','예: 카페 알바생이 하루에 열 번 넘게')}</div>`,
+idea:()=>`<div class="card note"><h2>우리가 고른 불편함</h2><p>${esc(problem()||'앞 단계에서 불편함을 먼저 골라 주세요.')}</p></div>
+<div class="card"><h2>해결 방법 세 가지 떠올리기</h2><p class="hint">더하기, 빼기, 모양 바꾸기, 재료 바꾸기, 반대로 하기, 쓰임새 바꾸기를 써 보세요.</p>${[1,2,3].map(n=>area('i'+n,'방법 '+n)).join('')}</div>
+${ai('idea','아이디어 더 찾기','우리 생각을 먼저 쓴 다음에 물어보세요. 받은 답은 그대로 쓰지 말고 우리 말로 고쳐요.')}
+<div class="card"><h2>하나로 정하기</h2>${picks('ipick',[1,2,3].map(n=>['i'+n,'방법 '+n,v('i'+n)||'아직 안 썼어요']),'g3')}${inp('title','발명 이름','무엇을 하는 물건인지 알 수 있게','예: 크림을 끝까지 짜는 짤주머니 집게')}</div>`,
+research:()=>`<div class="card"><h2>이미 있는 발명인지 찾아보기</h2><p>똑같은 것이 있으면 제안서에서 떨어져요. 역할을 나눠 동시에 찾으세요.</p>${inp('kw','검색어','두세 개','예: 짤주머니 집게, 크림 짜개')}<div class="btns"><a class="btn pri" href="https://www.kipris.or.kr/" target="_blank" rel="noopener">특허 찾기 (키프리스)</a><button type="button" class="btn" data-shop>쇼핑에서 제품 찾기</button></div></div>
+${[1,2,3].map(n=>`<div class="card"><h2>찾은 것 ${n}</h2><div class="g2"><div>${inp('r'+n,'제품이나 특허 이름')}</div><div>${inp('r'+n+'u','특허번호나 주소')}</div></div>${area('r'+n+'d','우리 아이디어와 다른 점')}</div>`).join('')}
+${ai('research','검색어 만들기','AI는 없는 특허를 지어낼 수 있어요. 검색어만 받고, 있는지는 직접 확인하세요.')}
+<div class="card note"><h2>똑같은 것이 있다면</h2><p>버리지 말고 하나만 바꿔 보세요. 쓰는 사람, 쓰는 장소, 재료, 여는 방법 중 하나를 바꾸면 새 아이디어가 됩니다.</p><div class="btns"><button type="button" class="btn" data-go="idea">아이디어 고치러 가기</button></div></div>`,
+diff:()=>`<div class="card"><h2>한 문장씩 채우기</h2>${area('d1','지금 있는 제품은 이런 점이 아쉬워요','','예: 손으로 밀면 크림이 남고 손이 아프다')}${area('d2','우리 발명은 이렇게 달라요','','예: 롤러 두 개가 봉투를 끝까지 밀어 준다')}${area('d3','그래서 이런 점이 좋아져요','','예: 버리는 크림이 줄고 힘이 덜 든다')}</div>${ai('diff','빈틈 찾기','AI가 말한 약점을 보고 우리 아이디어를 더 좋게 고쳐요.')}`,
+sketch:()=>`<div class="card"><h2>핵심 기능</h2><div class="g3">${[1,2,3].map(n=>`<div>${inp('f'+n,'기능 '+n)}</div>`).join('')}</div></div>
+<div class="card"><h2>작동 순서</h2><p class="hint">쓰는 사람이 하는 일부터 차례대로 두 가지 이상 써요.</p>${[1,2,3,4].map(n=>inp('w'+n,n+'번째')).join('')}${inp('mat','필요한 재료나 부품','음식에 닿거나 오븐에 들어가면 안전한 재료인지도 확인해요')}</div>
+<div class="card"><h2>스케치</h2><p class="hint">화면에 그리거나, A4 용지에 그려 사진을 올리세요. 간단한 그림이면 충분해요.</p>
+<div class="tools" id="tools"><button type="button" data-c="#14213d" class="on" aria-label="남색 펜"><span class="dot" style="background:#14213d"></span></button><button type="button" data-c="#d92d20" aria-label="빨간 펜"><span class="dot" style="background:#d92d20"></span></button><button type="button" data-c="#1d4ed8" aria-label="파란 펜"><span class="dot" style="background:#1d4ed8"></span></button><button type="button" data-c="#0b7a4b" aria-label="초록 펜"><span class="dot" style="background:#0b7a4b"></span></button><button type="button" data-c="erase">지우개</button><button type="button" data-c="text">글자</button><button type="button" data-undo>되돌리기</button><button type="button" data-clear>모두 지우기</button></div>
+<canvas id="cv" width="1200" height="800" aria-label="스케치 그리는 곳"></canvas>
+<div class="g2"><div><label>손스케치 사진</label><label class="btn" style="margin:0">사진 올리기<input type="file" accept="image/*" data-img="photo" hidden></label><div data-shot="photo"></div></div><div><label>AI 이미지 <small>시간이 남으면</small></label><label class="btn" style="margin:0">AI 이미지 올리기<input type="file" accept="image/*" data-img="ai" hidden></label><div data-shot="ai"></div></div></div></div>
+${ai('image','발명품 그림 만들기','그림을 만들 수 있는 AI에 붙여 넣고, 받은 그림을 위에 올리세요.')}`,
+write:()=>`<div class="card note"><h2>앞에서 쓴 내용으로 초안 만들기</h2><p>빈칸만 채워요. 이미 쓴 글은 바뀌지 않아요.</p><div class="btns"><button type="button" class="btn pri" data-draft>초안 채우기</button></div></div>
+<div class="card">${inp('title','아이디어 명칭')}${area('x1','아이디어 요약','핵심 내용만 간단히')}${area('x2','아이디어 제안 동기','기존 제품의 어떤 점이 불편해서 제안하는지')}${area('x3','아이디어의 독창성','기존 제품과 다른 점, 더 좋은 점')}${area('x4','신청 동기 및 포부','우리 팀이 왜 도전하는지, 앞으로 하고 싶은 것')}<p class="hint">스케치는 앞 단계에서 만든 그림이 자동으로 들어가요.</p></div>
+${ai('write','문장 다듬기','다듬은 글이 우리 생각과 같은지 꼭 읽어 보고 붙여 넣으세요.')}`,
+submit:()=>{const c=checks();return `<div class="card"><h2>빠진 것 확인</h2><ul class="chk">${c.map(([t,ok,go])=>`<li class="${ok?'ok':''}"><span class="s">${ok?'완료':'빠짐'}</span>${t}${ok?'':`<button type="button" data-go="${go}">채우러 가기</button>`}</li>`).join('')}</ul></div>
+<div class="card">${area('feel','활동하며 느낀 점','패들렛 글에 들어가요')}</div>
+<div class="card"><h2>1. 내려받기</h2><p id="inapp" class="hint"></p><div class="btns"><button type="button" class="btn pri" data-dl="zip">한 번에 모두 받기 (ZIP)</button></div><div class="btns"><button type="button" class="btn" data-dl="prop">제안서 (워드)</button><button type="button" class="btn" data-dl="pdf">제안서 (PDF로 인쇄)</button><button type="button" class="btn" data-dl="sheet">활동지 (워드)</button><button type="button" class="btn" data-dl="card">결과 카드 (그림)</button><button type="button" class="btn" data-dl="sk">스케치와 AI 이미지</button></div><p class="hint">워드 파일은 한글 프로그램에서도 열려요.</p></div>
+<div class="card"><h2>2. 패들렛에 올리기</h2><p>글을 복사하고, 패들렛 <b>${esc(S.cls?'2학년 '+S.cls:'우리 반')}</b> 칸의 + 를 눌러 붙여 넣으세요. 그다음 결과 카드, 스케치, 제안서 파일을 첨부하세요.</p><pre id="post" style="white-space:pre-wrap;font:inherit;background:var(--bg);padding:12px;border-radius:8px;margin:0">${esc(postText())}</pre><div class="btns"><button type="button" class="btn pri" data-post>글 복사</button>${padletUrl()?`<a class="btn" href="${padletUrl()}" target="_blank" rel="noopener">패들렛 열기</a>`:'<span class="hint">패들렛 주소는 선생님이 알려 줘요.</span>'}</div></div>
+<div class="card"><h2>3. 구글 드라이브에 올리기</h2><p>제안서 파일을 드라이브에도 올려 주세요.</p><div class="btns">${driveUrl()?`<a class="btn" href="${driveUrl()}" target="_blank" rel="noopener">드라이브 열기</a>`:'<span class="hint">드라이브 주소는 선생님이 알려 줘요.</span>'}</div></div>
+<div class="card"><h2>4. 마무리</h2><p>만족도 조사까지 하면 끝이에요.</p><label style="font-weight:400"><input type="checkbox" data-sent ${S.sent?'checked':''}> 패들렛과 드라이브에 모두 올렸어요</label></div>
+<div class="card"><h2>다음에 이어서 쓰기</h2><p class="hint">글은 이 기기의 이 브라우저에만 저장돼요. 다른 기기에서 이어 쓰려면 저장 파일을 받으세요.</p><div class="btns"><button type="button" class="btn" data-dl="json">저장 파일 받기</button><label class="btn" style="margin:0">저장 파일 불러오기<input type="file" accept=".json" data-load hidden></label><button type="button" class="btn bad" data-reset>새 팀으로 시작</button></div></div>`}};
+const LEAD={start:'2~3명이 모여 팀 이름과 역할을 정해요.',learn:'발명하는 방법을 보고 과제 분야를 골라요.',find:'새로운 것보다 불편했던 것을 먼저 떠올려요.',idea:'여러 방법을 떠올리고 하나로 정해요.',research:'특허와 제품을 나눠서 찾아요.',diff:'기존 제품과 무엇이 다른지 분명하게 써요.',sketch:'어떻게 움직이는지 쓰고 그림으로 보여 줘요.',write:'앞에서 쓴 내용을 모아 제안서를 완성해요.',submit:'파일을 받고 두 곳에 올려요.'};
+function checks(){return [['팀 이름과 팀원',DONE.start(),'start'],['과제 분야',DONE.learn(),'learn'],['발명 이름',!!v('title'),'idea'],['기존 제품·특허 조사',DONE.research(),'research'],['차별점',DONE.diff(),'diff'],['작동 순서',works().length>1,'sketch'],['스케치',!!(S.draw||S.photo||S.ai),'sketch'],['제안서 네 칸',DONE.write(),'write']]}
+function postText(){const m=members();return `(${v('team')||'팀명'}) ${v('title')||'아이디어 제목'}\n\n아이디어 제목: ${v('title')}\n\n제작 참여 팀원 및 역할\n${m.map(x=>`${x.r||'역할'}: ${x.n}`).join('\n')||'역할: '}\n\n발명 아이디어: ${idea()}\n\n핵심 기능: ${feats().join(', ')}\n\n작동 원리\n${works().map((w,i)=>i+1+'. '+w).join('\n')}\n\n활동하며 느낀 점: ${v('feel')}`}
+function draft(){
+  const j=a=>a.filter(Boolean).join('\n'),set=(k,t)=>{if(!v(k)&&t.trim())S[k]=t};
+  set('x1',j([v('title')&&`‘${v('title')}’에 대한 제안입니다.`,idea(),feats().length&&'핵심 기능: '+feats().join(', '),works().length&&'작동 순서: '+works().map((w,i)=>`(${i+1}) ${w}`).join(' '),v('mat')&&'재료: '+v('mat')]));
+  set('x2',j([problem(),v('who'),v('d1')&&'기존 제품의 아쉬운 점: '+v('d1')]));
+  set('x3',j([v('d2'),v('d3'),found().length&&'조사한 기존 제품·특허:',...found().map(r=>`- ${r.n}${r.u?` (${r.u})`:''}${r.d?': '+r.d:''}`)]));
+}
+
+/* ---------- 화면 ---------- */
+let cur=STEPS.some(s=>s.id===S.step)?S.step:'start';
+function nav(){let p=0,live=nowStep();$('#nav').innerHTML=STEPS.map((s,i)=>(s.p!==p?(p=s.p,`<p>${p}교시</p>`):'')+`<button type="button" data-go="${s.id}" class="${s.id===cur?'on ':''}${DONE[s.id]()?'done ':''}${live&&live.id===s.id?'live':''}" ${s.id===cur?'aria-current="step"':''}><i>${DONE[s.id]()?'✓':i+1}</i>${s.t}</button>`).join('')}
+function render(top=true){
+  const i=STEPS.findIndex(s=>s.id===cur),s=STEPS[i];S.step=cur;
+  if(cur==='write'&&!S.drafted&&DONE.diff()){draft();S.drafted=1}
+  $('#main').innerHTML=`<span class="time">${s.p}교시 ${s.a}~${s.z}</span><h1>${s.t}</h1><p class="lead">${LEAD[cur]}</p>${VIEW[cur]()}<div class="foot">${i?`<button type="button" class="btn" data-go="${STEPS[i-1].id}">이전</button>`:'<span></span>'}${i<STEPS.length-1?`<button type="button" class="btn pri" data-go="${STEPS[i+1].id}">다음: ${STEPS[i+1].t}</button>`:''}</div>`;
+  nav();save();if(cur==='sketch'){initCanvas();shots()}
+  if(cur==='submit'&&/KAKAOTALK|NAVER|Instagram/i.test(navigator.userAgent))$('#inapp').textContent='지금 화면에서는 파일이 안 받아질 수 있어요. 메뉴에서 “다른 브라우저로 열기”를 눌러 주세요. 그 전에 쓴 글은 옮겨지지 않으니 글을 복사해 두세요.';
+  if(top){scrollTo(0,0);const on=$('#nav .on');if(on&&innerWidth<821)$('#nav').scrollLeft=on.offsetLeft-40}
+}
+const mins=t=>{const[a,b]=t.split(':');return a*60+ +b};
+function nowStep(){const d=new Date(),m=d.getHours()*60+d.getMinutes();return STEPS.find(s=>m>=mins(s.a)&&m<mins(s.z))}
+function clock(){
+  const d=new Date(),m=d.getHours()*60+d.getMinutes(),s=nowStep();
+  $('#now').innerHTML=s?`지금 할 일 <strong>${s.t}</strong> ${mins(s.z)-m}분 남음`:(m>=mins('12:50')&&m<mins('15:40')?'<strong>쉬는 시간</strong>':'12:50부터 15:40까지 3교시');
+}
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.value;save();if(!teacher){nav();$$('[data-prompt]').forEach(p=>p.textContent=PROMPT[p.dataset.prompt]());if(k==='feel')$('#post').textContent=postText()}});
+document.addEventListener('change',async e=>{
+  const t=e.target;
+  if('sent' in t.dataset){S.sent=t.checked;save();nav()}
+  if(t.dataset.k&&/^(p\d|i\d)$/.test(t.dataset.k))refreshPicks();
+  if(t.dataset.img&&t.files[0]){try{S[t.dataset.img]=await shrink(t.files[0]);save();shots();nav();toast('그림을 넣었어요.')}catch(x){toast('이 그림은 열 수 없어요. JPG나 PNG로 올려 주세요.')}t.value=''}
+  if('load' in t.dataset&&t.files[0]){try{const o=JSON.parse(await t.files[0].text());if(o.app!==KEY)throw 0;
+    if((v('team')||v('title'))&&!confirm('지금 쓴 내용을 저장 파일 내용으로 바꿀까요?')){t.value='';return}
+    const clean={};for(const k in o.data)if(['string','number','boolean'].includes(typeof o.data[k]))clean[k]=o.data[k];
+    for(const k of['draw','photo','ai'])if(clean[k]&&!/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(clean[k]))delete clean[k];
+    S={...clean,board:S.board,drive:S.drive};cur=STEPS.some(s=>s.id===S.step)?S.step:'start';render();toast('불러왔어요.')}catch(x){t.value='';toast('이 앱에서 받은 저장 파일이 아니에요.')}}
+});
+function refreshPicks(){$$('[data-pick="pick"],[data-pick="ipick"]').forEach(b=>$('span',b).textContent=v(b.dataset.val)||'아직 안 썼어요')}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.go){cur=d.go;render()}
+  else if(d.pick){S[d.pick]=d.val;save();if(d.pick==='field')render(false);else{$$(`[data-pick="${d.pick}"]`).forEach(x=>{const on=x.dataset.val===d.val;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});nav();$$('[data-prompt]').forEach(p=>p.textContent=PROMPT[p.dataset.prompt]())}}
+  else if(d.copy)copy(PROMPT[d.copy]());
+  else if('post' in d)copy(postText());
+  else if('shop' in d)open('https://search.shopping.naver.com/search/all?query='+encodeURIComponent(v('kw').split(',')[0]||v('title')),'_blank','noopener');
+  else if('draft' in d){draft();render(false);toast('빈칸에 초안을 채웠어요. 읽고 고쳐 주세요.')}
+  else if(d.dl){b.disabled=true;try{await DL[d.dl]()}catch(x){console.error(x);toast('파일을 만들지 못했어요. 다시 눌러 주세요.')}b.disabled=false}
+  else if('reset' in d){if(confirm('이 기기에 쓴 내용을 모두 지울까요? 먼저 파일을 받았는지 확인하세요.')){S={board:S.board,drive:S.drive};cur='start';render()}}
+  else if(d.delimg){delete S[d.delimg];save();shots();nav()}
+});
+
+/* ---------- 그림 ---------- */
+const loadImg=src=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=src});
+async function shrink(file){const u=URL.createObjectURL(file);try{const i=await loadImg(u),k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82)}finally{URL.revokeObjectURL(u)}}
+function shots(){$$('[data-shot]').forEach(x=>{const k=x.dataset.shot;x.innerHTML=S[k]?`<img class="shot" src="${S[k]}" alt="올린 그림"><div class="btns"><button type="button" class="btn bad" data-delimg="${k}">빼기</button></div>`:''})}
+function initCanvas(){
+  const c=$('#cv'),g=c.getContext('2d'),undo=[];let had=!!S.draw,col='#14213d',on=false,last;
+  const blank=()=>{g.fillStyle='#fff';g.fillRect(0,0,1200,800)};blank();
+  let ready=Promise.resolve();if(S.draw)ready=loadImg(S.draw).then(i=>g.drawImage(i,0,0,1200,800)).catch(()=>{});
+  const keep=()=>{S.draw=c.toDataURL('image/jpeg',.85);save();nav()};
+  const snap=()=>{undo.push(g.getImageData(0,0,1200,800));if(undo.length>12){undo.shift();had=true}};
+  const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*1200/r.width,(e.clientY-r.top)*800/r.height]};
+  c.onpointerdown=async e=>{e.preventDefault();const p=pos(e);await ready;
+    if(col==='text'){const t=prompt('넣을 글자');if(t){snap();g.fillStyle='#14213d';g.font='700 34px Pretendard,"Malgun Gothic",sans-serif';g.fillText(t,p[0],p[1]);keep()}return}
+    snap();try{c.setPointerCapture(e.pointerId)}catch(x){}on=true;last=p;line(p,[p[0]+.1,p[1]])};
+  const line=(a,b)=>{g.strokeStyle=col==='erase'?'#fff':col;g.lineWidth=col==='erase'?44:6;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()};
+  c.onpointermove=e=>{if(!on)return;const p=pos(e);line(last,p);last=p};
+  c.onpointerup=c.onpointercancel=()=>{if(on){on=false;keep()}};
+  $('#tools').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+    if(d.c){col=d.c;$$('#tools button').forEach(x=>x.classList.toggle('on',x===b))}
+    else if('undo' in d){const s=undo.pop();if(s){g.putImageData(s,0,0);if(undo.length||had)keep();else{delete S.draw;save();nav()}}}
+    else if('clear' in d&&confirm('그림을 모두 지울까요?')){snap();blank();delete S.draw;save();nav()}};
+}
+
+/* ---------- 파일 만들기 ---------- */
+const enc=new TextEncoder(),CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc=b=>{let c=~0;for(const x of b)c=CRC[(c^x)&255]^(c>>>8);return ~c>>>0};
+function zip(files,type){
+  const out=[],cd=[];let off=0;const now=new Date(),tm=now.getHours()<<11|now.getMinutes()<<5|now.getSeconds()>>1,dt=now.getFullYear()-1980<<9|now.getMonth()+1<<5|now.getDate();
+  for(const[name,data]of files){const n=enc.encode(name),b=typeof data==='string'?enc.encode(data):data,c=crc(b);
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint16(10,tm,true);h.setUint16(12,dt,true);h.setUint32(14,c,true);h.setUint32(18,b.length,true);h.setUint32(22,b.length,true);h.setUint16(26,n.length,true);
+    const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x800,true);e.setUint16(12,tm,true);e.setUint16(14,dt,true);e.setUint32(16,c,true);e.setUint32(20,b.length,true);e.setUint32(24,b.length,true);e.setUint16(28,n.length,true);e.setUint32(42,off,true);
+    out.push(h.buffer,n,b);cd.push(e.buffer,n);off+=30+n.length+b.length}
+  const size=cd.reduce((a,x)=>a+x.byteLength,0),z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,size,true);z.setUint32(16,off,true);
+  return new Blob([...out,...cd,z.buffer],{type});
+}
+const bytes=u=>Uint8Array.from(atob(u.split(',')[1]),c=>c.charCodeAt(0));
+const xml=s=>String(s??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P=(t,o={})=>String(t??'').split('\n').map(l=>`<w:p><w:pPr>${o.next?'<w:keepNext/>':''}<w:spacing w:before="${o.b||0}" w:after="${o.a??60}"/>${o.c?'<w:jc w:val="center"/>':''}</w:pPr><w:r><w:rPr>${o.bold?'<w:b/>':''}<w:sz w:val="${o.s||21}"/></w:rPr><w:t xml:space="preserve">${xml(l)}</w:t></w:r></w:p>`).join('');
+const W=9640;
+const TBL=(ws,rows,head,title)=>`<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/><w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(b=>`<w:${b} w:val="single" w:sz="6" w:space="0" w:color="444444"/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="120" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="120" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${ws.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${title?`<w:tr><w:tc><w:tcPr><w:tcW w:w="${W}" w:type="dxa"/><w:gridSpan w:val="${ws.length}"/><w:shd w:val="clear" w:color="auto" w:fill="D3DEF5"/></w:tcPr>${P(title,{bold:1,s:23,next:1})}</w:tc></w:tr>`:''}${rows.map((r,ri)=>`<w:tr>${r.map((c,i)=>{const h=head==='row'?ri===0:head==='col'&&i===0;return `<w:tc><w:tcPr><w:tcW w:w="${ws[i]}" w:type="dxa"/>${h?'<w:shd w:val="clear" w:color="auto" w:fill="E8EEF8"/>':''}</w:tcPr>${c&&c.raw?c.raw:P(c,{bold:h})}</w:tc>`}).join('')}</w:tr>`).join('')}</w:tbl>`;
+async function docx(build){
+  const media=[];
+  const IMG=async(src,mw=16,mh=9)=>{const i=await loadImg(src),k=Math.min(mw/i.width,mh/i.height),w=Math.round(i.width*k*360000),h=Math.round(i.height*k*360000),n=media.push(src);
+    return `<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${w}" cy="${h}"/><wp:docPr id="${n}" name="그림 ${n}"/><wp:cNvGraphicFramePr/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${n}" name="image${n}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rId${n+1}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${w}" cy="${h}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`};
+  const body=await build(IMG),R='http://schemas.openxmlformats.org/officeDocument/2006/relationships',D='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',ext=s=>s.startsWith('data:image/png')?'png':'jpeg';
+  return zip([
+   ['[Content_Types].xml',D+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpeg" ContentType="image/jpeg"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/></Types>'],
+   ['_rels/.rels',D+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/><Relationship Id="rId3" Type="${R}/extended-properties" Target="docProps/app.xml"/></Relationships>`],
+   /* 한글 2010은 docProps/core.xml이 없는 docx를 열면 꺼진다. 지우지 말 것 */
+   ['docProps/core.xml',D+`<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${xml(v('title'))}</dc:title><dc:creator>${xml(v('team'))}</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().slice(0,19)}Z</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">${new Date().toISOString().slice(0,19)}Z</dcterms:modified></cp:coreProperties>`],
+   ['docProps/app.xml',D+'<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Microsoft Office Word</Application></Properties>'],
+   ['word/document.xml',D+`<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="${R}" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`],
+   ['word/styles.xml',D+'<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="맑은 고딕" w:hAnsi="맑은 고딕" w:eastAsia="맑은 고딕" w:cs="맑은 고딕"/><w:sz w:val="21"/><w:lang w:val="en-US" w:eastAsia="ko-KR" w:bidi="ar-SA"/></w:rPr></w:rPrDefault><w:pPrDefault/></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="a"><w:name w:val="Normal"/><w:qFormat/></w:style><w:style w:type="character" w:default="1" w:styleId="a0"><w:name w:val="Default Paragraph Font"/></w:style><w:style w:type="table" w:default="1" w:styleId="a1"><w:name w:val="Normal Table"/><w:tblPr><w:tblInd w:w="0" w:type="dxa"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="108" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style></w:styles>'],
+   ['word/_rels/document.xml.rels',D+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/styles" Target="styles.xml"/>${media.map((m,i)=>`<Relationship Id="rId${i+2}" Type="${R}/image" Target="media/image${i+1}.${ext(m)}"/>`).join('')}</Relationships>`],
+   ...media.map((m,i)=>[`word/media/image${i+1}.${ext(m)}`,bytes(m)])],'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+}
+const pics=()=>[S.draw,S.photo,S.ai].filter(Boolean);
+const kinds=()=>FIELDS.map(([f])=>(S.field===f?'☑ ':'☐ ')+f+(S.field!==f?'':f==='전문교과과제'&&v('fmajor')?` (전공: ${v('fmajor')})`:f==='협력기업과제'&&v('fco')?` (${v('fco')})`:f==='테마과제'&&(v('fnum')||v('fco'))?` (번호: ${v('fnum')}${v('fco')?', '+v('fco'):''})`:'')).join('\n');
+/* 제목을 표의 첫 줄로 넣는다. 표 밖에 두면 한글에서 쪽이 바뀔 때 표와 겹친다 */
+const SEC=(t,ws,rows,head)=>P('',{s:12,a:0})+TBL(ws,rows,head,t);
+const BOX=(t,x)=>SEC(t,[W],[[x||' ']]);
+const proposal=()=>docx(async IMG=>{let im='';const list=pics();for(const p of list)im+=await IMG(p,16,list.length>1?7:10);
+  return P('IP 마이스터 프로그램 아이디어 제안서',{bold:1,s:34,c:1,a:200})+TBL([2600,W-2600],[['아이디어 명칭',v('title')],['아이디어 구분',kinds()],['팀명',v('team')],['소속 학교명',v('school')]],'col')+BOX('아이디어 요약',v('x1'))+SEC('아이디어 스케치',[W],[[{raw:im||P(' ')}]])+BOX('아이디어 제안 동기',v('x2'))+BOX('아이디어의 독창성',v('x3'))+BOX('신청 동기 및 포부',v('x4'))+P('')});
+const sheet=()=>docx(async IMG=>{let im='';for(const p of pics())im+=await IMG(p,16,8);
+  return P('발명 활동지',{bold:1,s:34,c:1,a:200})+TBL([2600,W-2600],[['반 / 팀',v('cls')+' / '+v('team')],['팀원과 역할',members().map(m=>m.n+(m.r?' - '+m.r:'')).join('\n')],['과제 분야',v('field')+(v('fnote')?'\n유의사항: '+v('fnote'):'')]],'col')+SEC('1. 불편함 찾기',[2600,W-2600],[...PLACES.map(p=>[p[1],v(p[0])]),['고른 불편함',problem()],['누가, 얼마나 자주',v('who')]],'col')+SEC('2. 아이디어',[2600,W-2600],[1,2,3].map(n=>['방법 '+n,v('i'+n)]).concat([['정한 아이디어',idea()],['발명 이름',v('title')]]),'col')+SEC('3. 기존 제품·특허 조사',[3000,2800,W-5800],[['이름','특허번호·주소','다른 점'],...[1,2,3].map(n=>[v('r'+n),v('r'+n+'u'),v('r'+n+'d')])],'row')+SEC('4. 차별점',[2600,W-2600],[['기존의 아쉬운 점',v('d1')],['우리의 다른 점',v('d2')],['좋아지는 점',v('d3')]],'col')+SEC('5. 핵심 기능과 작동 원리',[2600,W-2600],[['핵심 기능',feats().join('\n')],['작동 순서',works().map((w,i)=>i+1+'. '+w).join('\n')],['재료·부품',v('mat')]],'col')+SEC('6. 스케치',[W],[[{raw:im||P('(없음)')}]])+BOX('7. 느낀 점',v('feel'))+P('')});
+async function card(){
+  const c=document.createElement('canvas'),g=c.getContext('2d'),F='Pretendard,"Malgun Gothic",sans-serif',X=70,MW=1060;c.width=1200;
+  try{await document.fonts.load('700 40px Pretendard','가');await document.fonts.load('400 30px Pretendard','가')}catch(e){}
+  const wrap=(t,font)=>{g.font=font;const o=[];for(const l of String(t).split('\n')){let s='';for(const ch of l){if(g.measureText(s+ch).width>MW){const k=s.lastIndexOf(' ');if(k>s.length*.6){o.push(s.slice(0,k));s=s.slice(k+1)+ch}else{o.push(s);s=ch}}else s+=ch}o.push(s)}return o};
+  const imgs=[];for(const p of pics().slice(0,2))imgs.push(await loadImg(p));
+  const title=wrap(v('title')||'발명 이름',`800 60px ${F}`),secs=[['불편했던 점',problem()],['우리 발명',idea()],['다른 점',v('d2')],['작동 원리',works().map((w,i)=>i+1+'. '+w).join('\n')]].filter(s=>s[1]).map(([h,t])=>[h,wrap(t,`400 30px ${F}`)]);
+  const headH=110+title.length*74+50,imH=imgs.length?470:0,total=headH+imH+secs.reduce((a,s)=>a+70+s[1].length*46+26,40);c.height=total;
+  g.fillStyle='#fff';g.fillRect(0,0,1200,total);g.fillStyle='#14213d';g.fillRect(0,0,1200,headH);
+  g.fillStyle='#ffe45c';g.font=`700 32px ${F}`;g.fillText([v('cls'),v('team')].filter(Boolean).join('  '),X,82);g.fillStyle='#fff';g.font=`800 60px ${F}`;title.forEach((l,i)=>g.fillText(l,X,160+i*74));
+  let y=headH;if(imgs.length){const w=(MW-(imgs.length-1)*20)/imgs.length;imgs.forEach((im,i)=>{const k=Math.min(w/im.width,410/im.height),iw=im.width*k,ih=im.height*k;g.drawImage(im,X+i*(w+20)+(w-iw)/2,y+40+(410-ih)/2,iw,ih)});y+=imH}
+  y+=20;for(const[h,ls]of secs){g.fillStyle='#1d4ed8';g.font=`700 32px ${F}`;g.fillText(h,X,y+48);g.fillStyle='#14213d';g.font=`400 30px ${F}`;ls.forEach((l,i)=>g.fillText(l,X,y+98+i*46));y+=70+ls.length*46+26}
+  return new Promise(r=>c.toBlob(r,'image/png'));
+}
+const base=()=>[v('cls'),v('team')||'우리팀'].filter(Boolean).join('_').replace(/[\\/:*?"<>|&\s]+/g,'-').replace(/-+$/,'');
+function down(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000)}
+const buf=async b=>new Uint8Array(await b.arrayBuffer());
+const imgFiles=()=>[['draw','스케치'],['photo','손스케치사진'],['ai','AI이미지']].filter(x=>S[x[0]]).map(([k,n])=>[`${base()}_${n}.${S[k].startsWith('data:image/png')?'png':'jpg'}`,bytes(S[k])]);
+const backup=()=>{const{board,drive,...d}=S;return JSON.stringify({app:KEY,data:d})};
+const DL={
+ prop:async()=>{down(await proposal(),base()+'_제안서.docx');toast('제안서를 받았어요.')},
+ sheet:async()=>{down(await sheet(),base()+'_활동지.docx');toast('활동지를 받았어요.')},
+ card:async()=>{down(await card(),base()+'_결과카드.png');toast('결과 카드를 받았어요.')},
+ sk:async()=>{const f=imgFiles();if(!f.length)return toast('아직 그림이 없어요. 스케치 단계에서 그려 주세요.');for(const[n,b]of f){down(new Blob([b],{type:n.endsWith('png')?'image/png':'image/jpeg'}),n);await new Promise(r=>setTimeout(r,400))}toast('그림을 받았어요.')},
+ json:async()=>{down(new Blob([backup()],{type:'application/json'}),base()+'_이어쓰기.json');toast('저장 파일을 받았어요.')},
+ zip:async()=>{const n=base(),files=[[n+'_제안서.docx',await buf(await proposal())],[n+'_활동지.docx',await buf(await sheet())],[n+'_결과카드.png',await buf(await card())],[n+'_패들렛글.txt','\ufeff'+postText()],...imgFiles(),[n+'_이어쓰기.json',backup()]];down(zip(files,'application/zip'),n+'_발명결과물.zip');toast('모두 받았어요. 압축을 풀어 올려 주세요.')},
+ pdf:async()=>{$('#print').innerHTML=`<h1>IP 마이스터 프로그램 아이디어 제안서</h1><table><tr><th>아이디어 명칭</th><td>${esc(v('title'))}</td></tr><tr><th>아이디어 구분</th><td style="white-space:pre-wrap">${esc(kinds())}</td></tr><tr><th>팀명</th><td>${esc(v('team'))}</td></tr><tr><th>소속 학교명</th><td>${esc(v('school'))}</td></tr></table><h2>아이디어 요약</h2><div class="box">${esc(v('x1'))}</div><h2>아이디어 스케치</h2><div class="box">${pics().map(p=>`<img src="${p}" alt="">`).join('')}</div><h2>아이디어 제안 동기</h2><div class="box">${esc(v('x2'))}</div><h2>아이디어의 독창성</h2><div class="box">${esc(v('x3'))}</div><h2>신청 동기 및 포부</h2><div class="box">${esc(v('x4'))}</div>`;await Promise.all($$('#print img').map(i=>i.decode().catch(()=>{})));const t=document.title;document.title=base()+'_제안서';print();document.title=t}};
+
+/* ---------- 강사용 화면 (#teacher) ---------- */
+const GUIDE={start:['팀 2~3명 확인, 사전과제 해 온 팀 먼저 표시','팀 이름과 역할이 정해졌는가'],learn:['발명은 불편함을 고치는 일. 예시 두 개만 보여 주기','분야를 골랐는가'],find:['제과제빵·카페 실습과 알바에서 불편했던 순간','한 사람이 하나 이상 썼는가'],idea:['방법 세 개를 떠올린 뒤 하나로','발명 이름이 정해졌는가'],research:['역할 나눠 동시에 검색. AI가 말한 특허는 직접 확인','찾은 것이 하나 이상 있는가'],diff:['기존 제품과 다른 점을 한 문장으로','같은 제품이 이미 있지 않은가'],sketch:['그림은 간단하게. 2일차에 AI로 다듬는다고 안내','작동 순서가 이해되는가'],write:['초안 채우기를 누르고 고쳐 쓰기','네 칸이 모두 찼는가'],submit:['15:20 내려받기와 업로드, 15:30 만족도 조사','패들렛과 드라이브 모두 올렸는가']};
+const CRIT=['양식 완성','차별성','작동 원리','과제 조건','실현 가능성'],TK='invent-note-teacher-v1';
+function teacherView(){
+  let T;try{T=JSON.parse(localStorage.getItem(TK))}catch(e){}T=T||{rows:Array.from({length:14},(_,i)=>({c:i<7?'3반':'4반',n:'',s:[0,0,0,0,0],ok:false}))};
+  const sum=r=>r.s.reduce((a,b)=>a+ +b,0),keep=()=>{try{localStorage.setItem(TK,JSON.stringify(T))}catch(e){toast('저장하지 못했어요.')}};
+  $('.wrap').style.gridTemplateColumns='minmax(0,1fr)';$('#nav').remove();
+  $('#main').innerHTML=`<h1>강사용 진행 화면</h1><p class="lead">학생에게는 이 주소를 주지 마세요. 점수는 이 기기에만 저장됩니다.</p><div class="card"><div id="tnow"></div></div><div class="card scroll"><table><thead><tr><th>시간</th><th>활동</th><th>말할 것</th><th>확인할 것</th></tr></thead><tbody>${STEPS.map(s=>`<tr data-s="${s.id}"><td style="white-space:nowrap">${s.a}~${s.z}</td><td><b>${s.t}</b></td><td>${GUIDE[s.id][0]}</td><td>${GUIDE[s.id][1]}</td></tr>`).join('')}</tbody></table></div>
+  <div class="card scroll"><h2>팀 선발 점수표</h2><p class="hint">항목마다 1~5점. 29일 오전에 올 수 있는 팀만 “참석”에 표시하세요. 참석 팀 중 반마다 높은 순으로 2팀을 선발하고 다음 1팀을 예비로 둡니다.</p><table style="margin-top:12px;min-width:760px"><thead><tr><th>반</th><th>팀 이름</th>${CRIT.map(c=>`<th>${c}</th>`).join('')}<th>참석</th><th>합계</th></tr></thead><tbody>${T.rows.map((r,i)=>`<tr><td style="white-space:nowrap">${r.c}</td><td><input type="text" data-n="${i}" aria-label="팀 ${i+1} 이름" value="${esc(r.n)}"></td>${r.s.map((x,j)=>`<td><select data-r="${i}" data-j="${j}" aria-label="팀 ${i+1} ${CRIT[j]}">${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${+x===n?'selected':''}>${n||'-'}</option>`).join('')}</select></td>`).join('')}<td><input type="checkbox" data-a="${i}" aria-label="팀 ${i+1} 참석" ${r.ok?'checked':''}></td><td><b data-sum="${i}">${sum(r)}</b></td></tr>`).join('')}</tbody></table><pre id="res" style="white-space:pre-wrap;font:inherit;background:var(--bg);padding:12px;border-radius:8px"></pre><button type="button" class="btn pri" id="rc">선발 명단 복사</button></div>`;
+  const res=()=>{let tie='';const part=c=>{const l=T.rows.filter(r=>r.c===c&&r.n.trim()&&r.ok&&sum(r)).sort((a,b)=>sum(b)-sum(a));if(l.length>2&&sum(l[1])===sum(l[2]))tie+=c+' ';return `[2학년 ${c}]\n1. ${l[0]?.n||''}\n2. ${l[1]?.n||''}\n예비. ${l[2]?.n||''}`};
+    const t=['3반','4반'].map(part).join('\n\n');return `${DEPT} 2일차 심화 컨설팅 선발팀입니다.\n\n${t}`+(tie?`\n\n(${tie.trim()}: 2위와 예비 팀 점수가 같아요. 직접 정한 뒤 이 줄은 지우세요.)`:'')};
+  const up=()=>{keep();T.rows.forEach((r,i)=>$(`[data-sum="${i}"]`).textContent=sum(r));$('#res').textContent=res()};
+  $('#main').addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.n)T.rows[d.n].n=t.value;else if(d.r)T.rows[d.r].s[d.j]=+t.value;else if(d.a)T.rows[d.a].ok=t.checked;up()});
+  $('#rc').onclick=()=>copy(res());up();
+  const tick=()=>{const d=new Date(),sec=d.getHours()*3600+d.getMinutes()*60+d.getSeconds(),s=nowStep();let h='수업 시간이 아니에요',l=0;
+    if(s){h=s.p+'교시 · '+s.t;l=mins(s.z)*60-sec}else{const n=STEPS.find(x=>mins(x.a)*60>sec);if(n&&sec>=mins('12:50')*60){h='쉬는 시간';l=mins(n.a)*60-sec}}
+    $('#tnow').innerHTML=`<h2>${h}</h2><div class="big">${l?String(l/60|0).padStart(2,'0')+':'+String(l%60).padStart(2,'0'):'--:--'}</div>`;$$('[data-s]').forEach(r=>r.classList.toggle('cur',!!s&&r.dataset.s===s.id))};
+  tick();setInterval(tick,1000);
+}
+if(teacher)teacherView();else render();
+clock();setInterval(()=>{clock();if(!teacher)nav()},20000);
+</script>
+</body>
+</html>
