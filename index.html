@@ -52,6 +52,9 @@ textarea{min-height:84px;resize:vertical}
 .ai{border-left:0;background:#fffbe0;border-color:#ecd96a}
 .ai pre{white-space:pre-wrap;font:15px/1.6 Pretendard,"Malgun Gothic",sans-serif;background:#fff;border:1px solid #ecd96a;border-radius:8px;padding:12px;margin:8px 0 0}
 .foot{display:flex;justify-content:space-between;gap:10px}
+[hidden]{display:none!important}
+#gate{max-width:420px;margin:12vh auto;width:calc(100% - 32px)}#gate h1{font-size:24px}#gmsg{min-height:1.6em;color:var(--bad)}
+#gate input{width:100%;padding:12px;border:1.5px solid #b7c4da;border-radius:8px;font-size:20px}
 canvas#cv{width:100%;aspect-ratio:3/2;border:1.5px solid #b7c4da;border-radius:8px;background:#fff;touch-action:none;display:block;cursor:crosshair}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;align-items:center}
 .tools button{border:1.5px solid #b7c4da;background:#fff;border-radius:8px;min-width:42px;height:42px;padding:0 12px;font-weight:700}
@@ -63,7 +66,7 @@ canvas#cv{width:100%;aspect-ratio:3/2;border:1.5px solid #b7c4da;border-radius:8
 .chk li:last-child{border:0}
 .chk .s{flex:0 0 62px;font-size:13px;font-weight:700;text-align:center;border-radius:6px;padding:2px 0;background:#fde8e6;color:var(--bad)}
 .chk .ok .s{background:var(--oks);color:var(--ok)}
-.chk button{margin-left:auto;border:0;background:none;color:var(--blue);font-weight:700;text-decoration:underline;white-space:nowrap}
+.chk li>button{margin-left:auto;border:0;background:none;color:var(--blue);font-weight:700;text-decoration:underline;white-space:nowrap}
 table{width:100%;border-collapse:collapse}
 th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
 .scroll{overflow-x:auto}
@@ -81,7 +84,7 @@ tr.cur td{background:#fff8c9}
  h1{font-size:24px}#saved{display:none}.bar{padding:9px 14px}
 }
 @media print{
- body{background:#fff}header,.wrap,#toast{display:none!important}
+ body{background:#fff}header,.wrap,#gate,#toast{display:none!important}
  #print{display:block;font-size:11pt;color:#000}
  #print h1{font-size:18pt;text-align:center;margin-bottom:10pt}
  #print th{width:26%;background:#eef2f8}#print th,#print td{border:1px solid #333}
@@ -95,7 +98,8 @@ tr.cur td{background:#fff8c9}
 </head>
 <body>
 <header><div class="bar"><b>3시간 발명 노트</b><div id="now"></div><div id="saved"></div></div></header>
-<div class="wrap"><nav id="nav" aria-label="활동 단계"></nav><main id="main"></main></div>
+<form id="gate" class="card" hidden autocomplete="off"><h1>비밀번호를 입력하세요</h1><p class="hint">선생님이 수업 시간에 알려 줘요. 한 번 입력하면 오늘은 다시 묻지 않아요.</p><label for="pw">비밀번호</label><input type="password" id="pw" inputmode="numeric" autocomplete="off" required><p id="gmsg" role="alert"></p><button class="btn pri">들어가기</button></form>
+<div class="wrap" hidden><nav id="nav" aria-label="활동 단계"></nav><main id="main"></main></div>
 <div id="toast" role="status"></div>
 <div id="print"></div>
 <script>
@@ -188,15 +192,24 @@ write:()=>`<div class="card note"><h2>앞에서 쓴 내용으로 초안 만들�
 <div class="card">${inp('title','아이디어 명칭')}${area('x1','아이디어 요약','핵심 내용만 간단히')}${area('x2','아이디어 제안 동기','기존 제품의 어떤 점이 불편해서 제안하는지')}${area('x3','아이디어의 독창성','기존 제품과 다른 점, 더 좋은 점')}${area('x4','신청 동기 및 포부','우리 팀이 왜 도전하는지, 앞으로 하고 싶은 것')}<p class="hint">스케치는 앞 단계에서 만든 그림이 자동으로 들어가요.</p></div>
 ${ai('write','문장 다듬기','다듬은 글이 우리 생각과 같은지 꼭 읽어 보고 붙여 넣으세요.')}`,
 submit:()=>{const c=checks();return `<div class="card"><h2>빠진 것 확인</h2><ul class="chk">${c.map(([t,ok,go])=>`<li class="${ok?'ok':''}"><span class="s">${ok?'완료':'빠짐'}</span>${t}${ok?'':`<button type="button" data-go="${go}">채우러 가기</button>`}</li>`).join('')}</ul></div>
-<div class="card">${area('feel','활동하며 느낀 점','패들렛 글에 들어가요')}</div>
+<div class="card">${area('feel','활동하며 느낀 점','패들렛 ⑥번에 들어가요')}</div>
 <div class="card"><h2>1. 내려받기</h2><p id="inapp" class="hint"></p><div class="btns"><button type="button" class="btn pri" data-dl="zip">한 번에 모두 받기 (ZIP)</button></div><div class="btns"><button type="button" class="btn" data-dl="prop">제안서 (워드)</button><button type="button" class="btn" data-dl="pdf">제안서 (PDF로 인쇄)</button><button type="button" class="btn" data-dl="sheet">활동지 (워드)</button><button type="button" class="btn" data-dl="card">결과 카드 (그림)</button><button type="button" class="btn" data-dl="sk">스케치와 AI 이미지</button></div><p class="hint">워드 파일은 한글 프로그램에서도 열려요.</p></div>
-<div class="card"><h2>2. 패들렛에 올리기</h2><p>글을 복사하고, 패들렛 <b>${esc(S.cls?'2학년 '+S.cls:'우리 반')}</b> 칸의 + 를 눌러 붙여 넣으세요. 그다음 결과 카드, 스케치, 제안서 파일을 첨부하세요.</p><pre id="post" style="white-space:pre-wrap;font:inherit;background:var(--bg);padding:12px;border-radius:8px;margin:0">${esc(postText())}</pre><div class="btns"><button type="button" class="btn pri" data-post>글 복사</button>${padletUrl()?`<a class="btn" href="${padletUrl()}" target="_blank" rel="noopener">패들렛 열기</a>`:'<span class="hint">패들렛 주소는 선생님이 알려 줘요.</span>'}</div></div>
+<div class="card"><h2>2. 패들렛에 올리기</h2><p>패들렛 <b>${esc(S.cls?'2학년 '+S.cls:'우리 반')}</b> 칸에 아래와 같은 제목이 있어요. 제목마다 댓글에 글을 붙여 넣고, ②와 ⑤에는 파일도 첨부하세요.</p>${padletUrl()?`<div class="btns" style="margin-bottom:10px"><a class="btn pri" href="${padletUrl()}" target="_blank" rel="noopener">패들렛 열기</a></div>`:'<p class="hint">패들렛 주소는 선생님이 알려 줘요.</p>'}<ul class="chk">${POSTS.map(([t,,d,l],i)=>`<li style="flex-wrap:wrap"><b style="flex:1 1 220px">${t}</b><span class="btns" style="margin:0"><button type="button" class="btn" style="margin:0;text-decoration:none" data-post="${i}">글 복사</button>${d?`<button type="button" class="btn" style="margin:0;text-decoration:none" data-dl="${d}">${l}</button>`:''}</span></li>`).join('')}</ul></div>
 <div class="card"><h2>3. 구글 드라이브에 올리기</h2><p>제안서 파일을 드라이브에도 올려 주세요.</p><div class="btns">${driveUrl()?`<a class="btn" href="${driveUrl()}" target="_blank" rel="noopener">드라이브 열기</a>`:'<span class="hint">드라이브 주소는 선생님이 알려 줘요.</span>'}</div></div>
 <div class="card"><h2>4. 마무리</h2><p>만족도 조사까지 하면 끝이에요.</p><label style="font-weight:400"><input type="checkbox" data-sent ${S.sent?'checked':''}> 패들렛과 드라이브에 모두 올렸어요</label></div>
 <div class="card"><h2>다음에 이어서 쓰기</h2><p class="hint">글은 이 기기의 이 브라우저에만 저장돼요. 다른 기기에서 이어 쓰려면 저장 파일을 받으세요.</p><div class="btns"><button type="button" class="btn" data-dl="json">저장 파일 받기</button><label class="btn" style="margin:0">저장 파일 불러오기<input type="file" accept=".json" data-load hidden></label><button type="button" class="btn bad" data-reset>새 팀으로 시작</button></div></div>`}};
 const LEAD={start:'2~3명이 모여 팀 이름과 역할을 정해요.',learn:'발명하는 방법을 보고 과제 분야를 골라요.',find:'새로운 것보다 불편했던 것을 먼저 떠올려요.',idea:'여러 방법을 떠올리고 하나로 정해요.',research:'특허와 제품을 나눠서 찾아요.',diff:'기존 제품과 무엇이 다른지 분명하게 써요.',sketch:'어떻게 움직이는지 쓰고 그림으로 보여 줘요.',write:'앞에서 쓴 내용을 모아 제안서를 완성해요.',submit:'파일을 받고 두 곳에 올려요.'};
 function checks(){return [['팀 이름과 팀원',DONE.start(),'start'],['과제 분야',DONE.learn(),'learn'],['발명 이름',!!v('title'),'idea'],['기존 제품·특허 조사',DONE.research(),'research'],['차별점',DONE.diff(),'diff'],['작동 순서',works().length>1,'sketch'],['스케치',!!(S.draw||S.photo||S.ai),'sketch'],['제안서 네 칸',DONE.write(),'write']]}
-function postText(){const m=members();return `(${v('team')||'팀명'}) ${v('title')||'아이디어 제목'}\n\n아이디어 제목: ${v('title')}\n\n제작 참여 팀원 및 역할\n${m.map(x=>`${x.r||'역할'}: ${x.n}`).join('\n')||'역할: '}\n\n발명 아이디어: ${idea()}\n\n핵심 기능: ${feats().join(', ')}\n\n작동 원리\n${works().map((w,i)=>i+1+'. '+w).join('\n')}\n\n활동하며 느낀 점: ${v('feel')}`}
+/* 패들렛 반 칸의 제목 6개와 같은 순서 */
+const T0=()=>`[${v('team')||'팀명'}]`;
+const POSTS=[
+ ['① 팀원과 역할',()=>`${T0()}\n${members().map(x=>`${x.n}${x.r?' - '+x.r:''}`).join('\n')}`],
+ ['② 손스케치 (AI 이미지는 있으면)',T0,'sk','그림 받기'],
+ ['③ 발명 아이디어 구체화',()=>`${T0()} ${v('title')}\n불편했던 점: ${problem()}\n우리 발명: ${idea()}\n다른 점: ${v('d2')}`],
+ ['④ 핵심 기능, 작동원리 구체화',()=>`${T0()} ${v('title')}\n핵심 기능: ${feats().join(', ')}\n작동 원리\n${works().map((w,i)=>i+1+'. '+w).join('\n')}`],
+ ['⑤ 아이디어 제안서 파일',()=>`${T0()} ${v('title')}`,'prop','제안서 받기'],
+ ['⑥ 활동하며 느낀 점',()=>`${T0()}\n${v('feel')}`]];
+const postText=()=>POSTS.map(([t,f])=>t+'\n'+f()).join('\n\n');
 function draft(){
   const j=a=>a.filter(Boolean).join('\n'),set=(k,t)=>{if(!v(k)&&t.trim())S[k]=t};
   set('x1',j([v('title')&&`‘${v('title')}’에 대한 제안입니다.`,idea(),feats().length&&'핵심 기능: '+feats().join(', '),works().length&&'작동 순서: '+works().map((w,i)=>`(${i+1}) ${w}`).join(' '),v('mat')&&'재료: '+v('mat')]));
@@ -221,7 +234,7 @@ function clock(){
   const d=new Date(),m=d.getHours()*60+d.getMinutes(),s=nowStep();
   $('#now').innerHTML=s?`지금 할 일 <strong>${s.t}</strong> ${mins(s.z)-m}분 남음`:(m>=mins('12:50')&&m<mins('15:40')?'<strong>쉬는 시간</strong>':'12:50부터 15:40까지 3교시');
 }
-document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.value;save();if(!teacher){nav();$$('[data-prompt]').forEach(p=>p.textContent=PROMPT[p.dataset.prompt]());if(k==='feel')$('#post').textContent=postText()}});
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.value;save();if(!teacher){nav();$$('[data-prompt]').forEach(p=>p.textContent=PROMPT[p.dataset.prompt]());}});
 document.addEventListener('change',async e=>{
   const t=e.target;
   if('sent' in t.dataset){S.sent=t.checked;save();nav()}
@@ -239,7 +252,7 @@ document.addEventListener('click',async e=>{
   if(d.go){cur=d.go;render()}
   else if(d.pick){S[d.pick]=d.val;save();if(d.pick==='field')render(false);else{$$(`[data-pick="${d.pick}"]`).forEach(x=>{const on=x.dataset.val===d.val;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});nav();$$('[data-prompt]').forEach(p=>p.textContent=PROMPT[p.dataset.prompt]())}}
   else if(d.copy)copy(PROMPT[d.copy]());
-  else if('post' in d)copy(postText());
+  else if(d.post)copy(POSTS[d.post][1]());
   else if('shop' in d)open('https://search.shopping.naver.com/search/all?query='+encodeURIComponent(v('kw').split(',')[0]||v('title')),'_blank','noopener');
   else if('draft' in d){draft();render(false);toast('빈칸에 초안을 채웠어요. 읽고 고쳐 주세요.')}
   else if(d.dl){b.disabled=true;try{await DL[d.dl]()}catch(x){console.error(x);toast('파일을 만들지 못했어요. 다시 눌러 주세요.')}b.disabled=false}
@@ -358,8 +371,20 @@ function teacherView(){
     $('#tnow').innerHTML=`<h2>${h}</h2><div class="big">${l?String(l/60|0).padStart(2,'0')+':'+String(l%60).padStart(2,'0'):'--:--'}</div>`;$$('[data-s]').forEach(r=>r.classList.toggle('cur',!!s&&r.dataset.s===s.id))};
   tick();setInterval(tick,1000);
 }
-if(teacher)teacherView();else render();
-clock();setInterval(()=>{clock();if(!teacher)nav()},20000);
+/* ---------- 비밀번호 (서버가 없어 간단한 잠금만 한다. 민감한 자료는 이 앱에 넣지 말 것) ---------- */
+const LOCK={salt:'b343976c3c25327a616e523ecb5fe7a7',app:'b8825a97b48bf35e7987f76b6c2d41e99c96bd0d2a14c181e17c5bf2213b7897',teacher:'fa26c7f24a107e0e0826b3f291199afd399264cc591919d68a21d39b0d92f358'},role=teacher?'teacher':'app',GK='invent-note-open-'+role;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+async function hash(t){const k=await crypto.subtle.importKey('raw',enc.encode(t),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:Uint8Array.from(LOCK.salt.match(/../g),x=>parseInt(x,16)),iterations:300000},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function boot(){$('#gate').hidden=true;$('.wrap').hidden=false;if(teacher)teacherView();else render();clock();setInterval(()=>{clock();if(!teacher)nav()},20000)}
+function gate(){
+  $('#gate').hidden=false;if(teacher)$('#gate h1').textContent='강사용 비밀번호';$('#pw').focus();
+  $('#gate').onsubmit=async e=>{e.preventDefault();const b=$('#gate button'),m=$('#gmsg');b.disabled=true;m.textContent='확인하고 있어요.';
+    try{if(await hash($('#pw').value.trim())===LOCK[role]){try{localStorage.setItem(GK,LOCK[role].slice(0,16)+today())}catch(x){}$('#pw').value='';boot()}else{m.textContent='비밀번호가 달라요. 다시 확인해 주세요.';$('#pw').select()}}
+    catch(x){m.textContent='이 브라우저에서는 열 수 없어요. 크롬이나 사파리로 열어 주세요.'}b.disabled=false};
+}
+addEventListener('hashchange',()=>{if(/(^#|&)teacher/.test(location.hash)!==teacher)location.reload()});
+let opened='';try{opened=localStorage.getItem(GK)}catch(e){}
+if(opened===LOCK[role].slice(0,16)+today())boot();else gate();
 </script>
 </body>
 </html>
